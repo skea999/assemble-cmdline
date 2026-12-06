@@ -130,6 +130,12 @@ func TestWriteCmdlineAtomicOnPartial(t *testing.T) {
 	// The old file survives a failed write: WriteCmdline writes a tmp file
 	// in the SAME directory — make the directory unwritable after reading
 	// the old file to force the tmp creation to fail.
+	// Root bypasses directory permissions (CAP_DAC_OVERRIDE), so this
+	// failure mode is only reachable as a non-root user — the aports
+	// check() runs as root and the test skips there.
+	if os.Geteuid() == 0 {
+		t.Skip("chmod 555 does not stop root (CAP_DAC_OVERRIDE)")
+	}
 	dir := t.TempDir()
 	path := filepath.Join(dir, "cmdline")
 	if err := os.WriteFile(path, []byte("good\n"), 0o644); err != nil {
