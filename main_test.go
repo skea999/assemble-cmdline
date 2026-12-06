@@ -86,13 +86,6 @@ func TestAssembleEmptyDir(t *testing.T) {
 	}
 }
 
-// WriteCmdline — the atomic install (issue #9/#10: one write site, never
-// truncating, marker-preserving).
-func writeCmdlineTest(t *testing.T, path string, name string, content string) {
-	if err := os.WriteFile(filepath.Join(path, name), []byte(content), 0o644); err != nil {
-		t.Fatal(err)
-	}
-}
 func TestWriteCmdlinePreservesMarker(t *testing.T) {
 	dir := t.TempDir()
 	path := filepath.Join(dir, "cmdline")
